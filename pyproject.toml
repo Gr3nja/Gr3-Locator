@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gr3locator"
+version = "1.0.0"
+description = "IP OSINT GUI Tool"
+readme = "README.md"
+requires-python = ">=3.9"
+
+dependencies = [
+    "customtkinter>=5.2.0",
+    "tkintermapview>=1.29",
+    "requests>=2.31.0",
+    "reportlab>=4.0.0"
+]
+
+[project.optional-dependencies]
+build = [
+    "pyinstaller>=6.0"
+]
+
+[tool.pyinstaller]
+onedir = true
+windowed = true
+clean = true
+icon = "app.ico"
+name = "Gr3Locator"
+
+collect-all = [
+    "customtkinter",
+    "tkintermapview",
+    "reportlab"
+]
+
+hidden-import = [
+    "concurrent.futures"
+]
